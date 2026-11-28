@@ -1,0 +1,70 @@
+# =============================================================================
+# WESAD Project .gitignore
+# Intelligent Sensor Fusion for Human Stress and Emotion Recognition
+# =============================================================================
+
+# 1. Raw High-Frequency Sensor Pickles and Subject Archives (>100MB each)
+# These exceed GitHub's 100MB file limit and are reconstructed via data extraction scripts.
+S2/
+S3/
+S4/
+S5/
+S6/
+S7/
+S8/
+S9/
+S10/
+S11/
+S13/
+S14/
+S15/
+S16/
+S17/
+*.pkl
+*.zip
+*_respiban.txt
+*_E4_Data.zip
+
+# 2. Python & Environment Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# 3. Streamlit & IDE Cache
+.streamlit/secrets.toml
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 4. OS Specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

@@ -1,0 +1,5 @@
+Fusion Method,Accuracy,Macro Precision,Macro Recall,Macro F1
+Early Fusion,0.7537,0.6776,0.6355,0.6362
+Mid Fusion (PCA),0.6828,0.6125,0.5933,0.5998
+Late Fusion (Original),0.7724,0.681,0.6467,0.6419
+Late Fusion (Weight 1.5),0.7744,0.7058,0.7106,0.708
