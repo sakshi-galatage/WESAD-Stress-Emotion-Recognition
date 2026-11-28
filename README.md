@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Intelligent Sensor Fusion for Human Stress and Emotion Recognition
 
 **Degree / Course**: Final-Year Engineering Capstone Project (6-Credit Academic Evaluation)  
