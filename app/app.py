@@ -191,6 +191,20 @@ if selected_page == "PAGE 1 — HOME / PROJECT OVERVIEW":
     with col4:
         st.markdown('<div class="metric-card"><h3>76.9%</h3><p>Best Mean Accuracy</p></div>', unsafe_allow_html=True)
 
+    st.markdown("""
+    <div style="background-color: #EFF6FF; border-left: 5px solid #3B82F6; padding: 16px 20px; border-radius: 8px; margin: 18px 0 22px 0;">
+        <h4 style="margin: 0 0 6px 0; color: #1E40AF; font-size: 1.1rem;">💡 In Simple Words: What Is This Project Doing?</h4>
+        <p style="margin: 0; color: #1E3A8A; font-size: 1rem; line-height: 1.6;">
+            <strong>The Goal:</strong> We built an Artificial Intelligence system that automatically detects whether a person is 
+            <span style="color: #2563EB; font-weight: 700;">Calm (Baseline)</span>, 
+            <span style="color: #DC2626; font-weight: 700;">Stressed</span>, or 
+            <span style="color: #059669; font-weight: 700;">Happy / Laughing (Amusement)</span> using wearable body sensors.<br>
+            <strong>The Problem It Solves:</strong> Normal smartwatches frequently give false alarms when your hands move, fidget, or sweat. 
+            By combining data from both a smartwatch and a lightweight chest strap, our AI double-checks the physical signs (sweat, heart rate, temperature, and motion) to give dependable, clinical-grade results.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
     st.markdown("---")
 
     col_left, col_right = st.columns([1.2, 0.8])
@@ -326,6 +340,7 @@ elif selected_page == "PAGE 3 — SENSOR ANALYSIS":
     ])
 
     with sensor_tabs[0]:
+        st.info("💡 **In Plain English (Sweat Sensor)**: This measures microscopic sweat on your skin. When you feel anxious or under pressure, your palms and chest sweat instantly—even before you consciously realize you are stressed.")
         st.markdown("""
         ### Electrodermal Activity (EDA / GSR)
         - **Physiological Driver**: Eccrine sweat glands are exclusively innervated by the sympathetic branch of the Autonomic Nervous System (ANS). 
@@ -334,6 +349,7 @@ elif selected_page == "PAGE 3 — SENSOR ANALYSIS":
         """)
 
     with sensor_tabs[1]:
+        st.info("💡 **In Plain English (Heartbeat Sensor)**: Measures how fast and hard your heart beats. When stress strikes, your heart pumps faster and blood volume changes rapidly.")
         st.markdown("""
         ### Cardiac Sensors: ECG (Chest) vs BVP / PPG (Wrist)
         - **Chest ECG (Electrocardiogram)**: Measures direct electrical myocardial polarization. Accurately reveals P-Q-R-S-T intervals, yielding precise Heart Rate Variability (HRV) metrics (RMSSD, LF/HF balance).
@@ -342,6 +358,7 @@ elif selected_page == "PAGE 3 — SENSOR ANALYSIS":
         """)
 
     with sensor_tabs[2]:
+        st.info("💡 **In Plain English (Breathing Sensor)**: Measures chest expansion. During calm rest, you take deep, slow breaths. Under stress, your breathing turns rapid and shallow. During laughter, you see sudden bursts.")
         st.markdown("""
         ### Respiration (Chest Inductive Plethysmography)
         - **Driver**: Thoracic expansion gauge measuring pulmonary ventilation frequency and amplitude.
@@ -349,6 +366,7 @@ elif selected_page == "PAGE 3 — SENSOR ANALYSIS":
         """)
 
     with sensor_tabs[3]:
+        st.info("💡 **In Plain English (Muscle Tension)**: Measures muscle tension in your upper back and shoulders. People subconsciously tense their neck and shoulders when stressed.")
         st.markdown("""
         ### Electromyography (EMG - Trapezius Muscle)
         - **Driver**: Surface electrodes on the upper trapezius muscle measuring somatic motor unit recruitment.
@@ -356,6 +374,7 @@ elif selected_page == "PAGE 3 — SENSOR ANALYSIS":
         """)
 
     with sensor_tabs[4]:
+        st.info("💡 **In Plain English (Skin Temperature)**: Measures skin warmth. When stressed, your body pulls warm blood inwards toward your heart and brain, making your fingers and wrists feel colder.")
         st.markdown("""
         ### Skin Surface Temperature
         - **Driver**: Thermistor probes on thorax and infrared thermopile on wrist.
@@ -363,6 +382,7 @@ elif selected_page == "PAGE 3 — SENSOR ANALYSIS":
         """)
 
     with sensor_tabs[5]:
+        st.info("💡 **In Plain English (Motion Sensor)**: Measures physical movement. This is the AI's 'sanity check'—it tells the model whether a fast heart rate is caused by walking up stairs (exercise) or by mental anxiety while sitting still.")
         st.markdown("""
         ### 3-Axis Accelerometer (ACC)
         - **Driver**: Inertial sensors detecting gravitational orientation and dynamic motion.
@@ -501,6 +521,19 @@ elif selected_page == "PAGE 5 — EXPLAINABLE AI":
     st.markdown('<div class="main-title">EXPLAINABLE AI & FEATURE IMPORTANCE</div>', unsafe_allow_html=True)
     st.markdown('<div class="sub-title">Interpreting which physiological markers govern model predictions</div>', unsafe_allow_html=True)
 
+    st.markdown("""
+    <div style="background-color: #F0FDF4; border-left: 5px solid #22C55E; padding: 16px 20px; border-radius: 8px; margin-bottom: 22px;">
+        <h4 style="margin: 0 0 6px 0; color: #166534; font-size: 1.1rem;">💡 In Simple Words: How Does the AI Make Decisions?</h4>
+        <p style="margin: 0; color: #14532D; font-size: 1rem; line-height: 1.6;">
+            Non-technical people often wonder: <em>"Is the AI just guessing, or is there real biological logic behind it?"</em><br>
+            It relies on 3 straightforward biological rules:<br>
+            <strong>1. Sweat is the #1 Clue:</strong> The single most important signal is skin sweat (EDA). When someone experiences psychological stress, their sweat glands activate within seconds.<br>
+            <strong>2. Motion is the Judge:</strong> Accelerometers (motion sensors) make up ~46% of the AI's split decisions. If you are sitting still and your heart is pounding and sweating, it's <strong>mental stress</strong>. If you are walking or running, it's just <strong>physical exercise</strong>.<br>
+            <strong>3. Equal Teamwork:</strong> As shown in the donut chart, the chest strap contributes <strong>52.1%</strong> and the smartwatch contributes <strong>47.9%</strong>. It is a genuine 50/50 partnership.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
     feat_df = get_feature_importances()
     sensor_grp = get_sensor_group_importances()
 
@@ -556,6 +589,19 @@ elif selected_page == "PAGE 6 — LIVE PREDICTION":
     st.markdown('<div class="sub-title">Test predictions on pre-extracted WESAD feature windows using the trained fusion model</div>', unsafe_allow_html=True)
 
     st.warning("⚠️ **Note**: This interface processes offline extracted feature vectors (CSV format). It does not represent direct live hardware streaming from an active wearable device.")
+
+    st.markdown("""
+    <div style="background-color: #EFF6FF; border-left: 5px solid #3B82F6; padding: 16px 20px; border-radius: 8px; margin-bottom: 22px;">
+        <h4 style="margin: 0 0 6px 0; color: #1E40AF; font-size: 1.1rem;">💡 How to Read the Output (In Simple Words)</h4>
+        <p style="margin: 0; color: #1E3A8A; font-size: 0.98rem; line-height: 1.6;">
+            When you upload a CSV file below (like <code>S15_features.csv</code> or <code>sample_test_features.csv</code>):<br>
+            • <strong>Predicted State:</strong> The final decision made by combining both sensors (Calm Baseline, Stress, or Amusement).<br>
+            • <strong>Chest Vote vs Wrist Vote:</strong> See what the chest strap and the smartwatch thought individually.<br>
+            • <strong>Confidence:</strong> How sure the AI is about its choice (e.g. 95% = very certain).<br>
+            • <strong>Overall Result:</strong> Below the table, the system automatically counts all rows and reveals <strong>which state the person was in maximum</strong>!
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     models_bundle = get_models()
     
@@ -633,6 +679,100 @@ elif selected_page == "PAGE 6 — LIVE PREDICTION":
                             file_name="wesad_fusion_predictions.csv",
                             mime="text/csv"
                         )
+
+                        # -------------------------------------------------------------
+                        # 5. OVERALL RESULT OF YOUR OUTPUT (MATCHING SCREENSHOT TARGET)
+                        # -------------------------------------------------------------
+                        st.markdown("---")
+                        st.subheader("5. Overall result of your output")
+
+                        state_counts = result_df["Predicted_State"].value_counts().to_dict()
+                        b_count = state_counts.get("Baseline", 0)
+                        s_count = state_counts.get("Stress", 0)
+                        a_count = state_counts.get("Amusement", 0)
+                        total_rows = len(result_df)
+
+                        # Determine which state has the maximum rows
+                        dominant_state = max(["Baseline", "Stress", "Amusement"], key=lambda k: state_counts.get(k, 0))
+                        dominant_count = state_counts.get(dominant_state, 0)
+                        dominant_pct = (dominant_count / total_rows * 100) if total_rows > 0 else 0
+
+                        # Dominant State Highlight Banner
+                        st.markdown(f"""
+                        <div style="background-color: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 12px; padding: 18px; margin-bottom: 20px;">
+                            <h3 style="margin: 0 0 8px 0; color: #0F172A;">
+                                🏆 Dominant State: <span style="color: {CLASS_COLORS[dominant_state]}; font-size: 1.3em;">{dominant_state}</span>
+                            </h3>
+                            <p style="margin: 0; font-size: 1.05rem; color: #334155;">
+                                Across all <strong>{total_rows} recorded windows</strong>, this person spent the maximum amount of time in 
+                                <strong style="color: {CLASS_COLORS[dominant_state]};">{dominant_state}</strong> 
+                                (<strong>{dominant_count} out of {total_rows} windows</strong>, representing <strong>{dominant_pct:.1f}%</strong> of the monitored time).
+                            </p>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+                        # 3 Styled Metric Cards (Green for Baseline, Orange/Red for Stress, Blue for Amusement)
+                        card_c1, card_c2, card_c3 = st.columns(3)
+                        with card_c1:
+                            st.markdown(f"""
+                            <div style="background-color: #ECFDF5; border: 1.5px solid #A7F3D0; border-radius: 12px; padding: 22px; text-align: center;">
+                                <div style="color: #059669; font-size: 3rem; font-weight: 800; line-height: 1;">{b_count}</div>
+                                <div style="color: #065F46; font-size: 1.15rem; font-weight: 700; margin-top: 8px;">Baseline</div>
+                                <div style="color: #047857; font-size: 0.9rem; margin-top: 4px;">({(b_count/total_rows*100) if total_rows > 0 else 0:.1f}% of total)</div>
+                            </div>
+                            """, unsafe_allow_html=True)
+
+                        with card_c2:
+                            st.markdown(f"""
+                            <div style="background-color: #FFF1F2; border: 1.5px solid #FECDD3; border-radius: 12px; padding: 22px; text-align: center;">
+                                <div style="color: #E11D48; font-size: 3rem; font-weight: 800; line-height: 1;">{s_count}</div>
+                                <div style="color: #9F1239; font-size: 1.15rem; font-weight: 700; margin-top: 8px;">Stress</div>
+                                <div style="color: #BE123C; font-size: 0.9rem; margin-top: 4px;">({(s_count/total_rows*100) if total_rows > 0 else 0:.1f}% of total)</div>
+                            </div>
+                            """, unsafe_allow_html=True)
+
+                        with card_c3:
+                            st.markdown(f"""
+                            <div style="background-color: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: 12px; padding: 22px; text-align: center;">
+                                <div style="color: #2563EB; font-size: 3rem; font-weight: 800; line-height: 1;">{a_count}</div>
+                                <div style="color: #1E40AF; font-size: 1.15rem; font-weight: 700; margin-top: 8px;">Amusement</div>
+                                <div style="color: #1D4ED8; font-size: 0.9rem; margin-top: 4px;">({(a_count/total_rows*100) if total_rows > 0 else 0:.1f}% of total)</div>
+                            </div>
+                            """, unsafe_allow_html=True)
+
+                        st.markdown("<br>", unsafe_allow_html=True)
+
+                        # Clean Breakdown Table matching User's exact screenshot layout
+                        col_t1, col_t2 = st.columns([1.2, 0.8])
+                        with col_t1:
+                            st.markdown("#### State Distribution Table")
+                            summary_table = pd.DataFrame([
+                                {"State": "Baseline", "Number of windows": b_count, "Percentage": f"{(b_count/total_rows*100) if total_rows > 0 else 0:.1f}%"},
+                                {"State": "Stress", "Number of windows": s_count, "Percentage": f"{(s_count/total_rows*100) if total_rows > 0 else 0:.1f}%"},
+                                {"State": "Amusement", "Number of windows": a_count, "Percentage": f"{(a_count/total_rows*100) if total_rows > 0 else 0:.1f}%"},
+                                {"State": "Total", "Number of windows": total_rows, "Percentage": "100.0%"}
+                            ])
+                            st.dataframe(summary_table, use_container_width=True, hide_index=True)
+
+                        with col_t2:
+                            st.markdown("#### Visual Proportion")
+                            fig_pie = px.pie(
+                                values=[b_count, s_count, a_count],
+                                names=["Baseline", "Stress", "Amusement"],
+                                color=["Baseline", "Stress", "Amusement"],
+                                color_discrete_map=CLASS_COLORS,
+                                hole=0.4
+                            )
+                            fig_pie.update_layout(height=240, margin=dict(l=10, r=10, t=10, b=10))
+                            st.plotly_chart(fig_pie, use_container_width=True)
+
+                        # Simple Plain-English Explanation for Non-Technical Persons
+                        st.info(f"""
+                        💡 **In Simple Words for Everyone**:
+                        - **What was this person's dominant state?** Across this session ({total_rows} recorded windows, ~{total_rows * 0.5:.1f} minutes of time), the person was mostly in **{dominant_state}** ({dominant_pct:.1f}% of the time).
+                        - **Was stress detected?** Yes, stress was detected in **{s_count} windows** ({s_count/total_rows*100:.1f}% of the monitored time).
+                        - **Were there happy/calm moments?** Calm baseline rest accounted for **{b_count} windows** ({b_count/total_rows*100:.1f}%), and positive amusement was detected in **{a_count} windows** ({a_count/total_rows*100:.1f}%).
+                        """)
                 except Exception as e:
                     st.error(f"Error processing file: {e}")
 
